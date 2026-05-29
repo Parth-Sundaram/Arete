@@ -1,0 +1,206 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── DESIGN TOKENS ──────────────────────────────────────────────────────── */
+:root {
+  --paper: #FAF8F2;
+  --bone: #F4F1EA;
+  --rule: #DAD4C4;
+  --ink: #0E1116;
+  --fog: #6E7889;
+  --ember: #C84A1F;
+  --ember-soft: #F2D9CC;
+  --olive: #6B7B4F;
+  --olive-soft: #E6F0E6;
+  --indigo: #2C3E6E;
+  --mist: #F0ECE3;
+}
+
+/* ─── BASE ───────────────────────────────────────────────────────────────── */
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Inter Tight', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-serif {
+  font-family: 'Newsreader', Georgia, serif;
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+/* ─── COMPONENT CLASSES ──────────────────────────────────────────────────── */
+@layer components {
+  .card {
+    background: var(--bone);
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    padding: 1.25rem;
+  }
+
+  .section-title {
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: 1.125rem;
+    font-weight: 500;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+
+  .btn-primary {
+    background: var(--ember);
+    color: var(--paper);
+    padding: 0.625rem 1rem;
+    border-radius: 8px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: opacity 0.15s ease;
+    border: none;
+    cursor: pointer;
+  }
+  .btn-primary:hover:not(:disabled) { opacity: 0.9; }
+  .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--ink);
+    padding: 0.625rem 1rem;
+    border-radius: 8px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    border: 1px solid var(--rule);
+    transition: background 0.15s ease;
+    cursor: pointer;
+  }
+  .btn-ghost:hover { background: var(--mist); }
+
+  .btn-danger {
+    background: transparent;
+    color: var(--ember);
+    padding: 0.5rem 0.875rem;
+    border-radius: 8px;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    border: 1px solid var(--ember);
+    transition: background 0.15s ease;
+    cursor: pointer;
+  }
+  .btn-danger:hover { background: var(--ember-soft); }
+
+  .field-label {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--fog);
+  }
+
+  /* Generic input — used by number, select, date, textarea */
+  .field-input {
+    width: 100%;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.15s ease;
+    font-family: inherit;
+  }
+  .field-input:focus { border-color: var(--ember); }
+
+  /* Kept for semantic separation; visually identical for now */
+  .field-input-text {
+    width: 100%;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.15s ease;
+    font-family: inherit;
+  }
+  .field-input-text:focus { border-color: var(--ember); }
+}
+
+/* ─── ANIMATIONS ─────────────────────────────────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.96); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.animate-fade-up { animation: fadeUp 0.3s ease-out both; }
+.animate-fade-in { animation: fadeIn 0.2s ease-out both; }
+.animate-scale-in { animation: scaleIn 0.2s ease-out both; }
+
+/* Stagger children of .stagger-children with progressive delays */
+.stagger-children > * {
+  animation: fadeUp 0.3s ease-out both;
+}
+.stagger-children > *:nth-child(1) { animation-delay: 0ms; }
+.stagger-children > *:nth-child(2) { animation-delay: 40ms; }
+.stagger-children > *:nth-child(3) { animation-delay: 80ms; }
+.stagger-children > *:nth-child(4) { animation-delay: 120ms; }
+.stagger-children > *:nth-child(5) { animation-delay: 160ms; }
+.stagger-children > *:nth-child(6) { animation-delay: 200ms; }
+.stagger-children > *:nth-child(7) { animation-delay: 240ms; }
+.stagger-children > *:nth-child(8) { animation-delay: 280ms; }
+.stagger-children > *:nth-child(9) { animation-delay: 320ms; }
+.stagger-children > *:nth-child(n+10) { animation-delay: 360ms; }
+
+/* Date input: hide native chrome but keep functionality */
+.date-input-styled {
+  appearance: none;
+  -webkit-appearance: none;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 0.5rem 0.75rem;
+  font-family: inherit;
+  font-size: 0.875rem;
+  color: var(--ink);
+  outline: none;
+  transition: border-color 0.15s ease;
+  cursor: pointer;
+}
+.date-input-styled:focus {
+  border-color: var(--ember);
+}
+/* Calendar icon recolor in WebKit */
+.date-input-styled::-webkit-calendar-picker-indicator {
+  filter: invert(50%) sepia(8%) saturate(548%) hue-rotate(178deg) brightness(95%);
+  cursor: pointer;
+}
+.date-input-styled::-webkit-calendar-picker-indicator:hover {
+  filter: invert(38%) sepia(73%) saturate(1853%) hue-rotate(355deg) brightness(86%) contrast(85%);
+}
+
+/* Reduce motion respect */
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up,
+  .animate-fade-in,
+  .animate-scale-in,
+  .stagger-children > * {
+    animation: none !important;
+  }
+}
